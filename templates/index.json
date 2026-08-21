@@ -11,12 +11,28 @@
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
+        "logo_hero1": {
+          "type": "logo",
+          "name": "t:names.logo",
+          "settings": {
+            "unit": "pixel",
+            "pixel_height": 176,
+            "custom_mobile_size": true,
+            "unit_mobile": "pixel",
+            "pixel_height_mobile": 96,
+            "padding-block-start": 0,
+            "padding-block-end": 16,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "text_YLPk4p": {
           "type": "text",
           "name": "t:names.heading",
           "settings": {
             "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
+            "text_color": "{{ settings.color_palette.foreground }}",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -45,9 +61,9 @@
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
+            "custom_button_background": "#F4287D",
+            "custom_button_text": "#FFFFFF",
+            "custom_button_border": "#F4287D",
             "width": "fit-content",
             "custom_width": 100,
             "width_mobile": "fit-content",
@@ -57,6 +73,7 @@
         }
       },
       "block_order": [
+        "logo_hero1",
         "text_YLPk4p",
         "button_H9gpTf"
       ],
@@ -75,14 +92,14 @@
         "vertical_alignment": "flex-end",
         "align_baseline": true,
         "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
+        "vertical_alignment_flex_direction_column": "center",
         "gap": 24,
         "section_width": "page-width",
         "section_height": "medium",
         "section_height_custom": 50,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
-        "overlay_color": "#12121266",
+        "overlay_color": "#F4DEE3FF",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
