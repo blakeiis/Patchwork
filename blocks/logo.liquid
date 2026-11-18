@@ -8,17 +8,23 @@
   if block_settings.inverse and settings.logo_inverse
     assign image = settings.logo_inverse
   endif
+
+  if image
+    assign logo_crop_width = image.width
+    assign logo_crop_height = logo_crop_width | divided_by: logo_crop_ratio | round
+    assign logo_crop_widths = '240, 352, 640' | append: ', ' | append: logo_crop_width
+  endif
 %}
 
 {%- if image -%}
   {% capture logo_image %}
     {{-
       image
-      | image_url: width: 3840, height: 1800, crop: 'center'
+      | image_url: width: logo_crop_width, height: logo_crop_height, crop: 'center'
       | image_tag:
-        width: 1024,
-        widths: '240, 352, 832, 1200, 1600, 1920, 2560, 3840',
-        height: 480,
+        width: logo_crop_width,
+        widths: logo_crop_widths,
+        height: logo_crop_height,
         class: 'logo-block__image',
         alt: shop.name,
         sizes: '(min-width: 750px) calc(var(--logo-width)), 100vw'
