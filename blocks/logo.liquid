@@ -3,6 +3,7 @@
 {% liquid
   assign block_settings = block.settings
   assign image = settings.logo
+  assign logo_crop_ratio = 1024.0 | divided_by: 480
 
   if block_settings.inverse and settings.logo_inverse
     assign image = settings.logo_inverse
@@ -13,11 +14,11 @@
   {% capture logo_image %}
     {{-
       image
-      | image_url: width: 3840
+      | image_url: width: 3840, height: 1800, crop: 'center'
       | image_tag:
-        width: image.width,
+        width: 1024,
         widths: '240, 352, 832, 1200, 1600, 1920, 2560, 3840',
-        height: image.height,
+        height: 480,
         class: 'logo-block__image',
         alt: shop.name,
         sizes: '(min-width: 750px) calc(var(--logo-width)), 100vw'
@@ -35,7 +36,7 @@
       --logo-width: {{ block_settings.percent_width }}%;
     {% else %}
       {% if image %}
-        --logo-width: {{ image.width | times: 1.00 | divided_by: image.height | times: block_settings.pixel_height }}px;
+        --logo-width: {{ logo_crop_ratio | times: block_settings.pixel_height }}px;
       {% else %}
         --logo-width: {{ shop.name.size | times: 0.65 }}em;
         --logo-height: {{ block_settings.pixel_height }}px;
@@ -48,7 +49,7 @@
         --logo-height-mobile: auto;
       {% else %}
         {% if image %}
-          --logo-width-mobile: {{ image.width | times: 1.00 | divided_by: image.height | times: block_settings.pixel_height_mobile }}px;
+          --logo-width-mobile: {{ logo_crop_ratio | times: block_settings.pixel_height_mobile }}px;
           {% else %}
             --logo-width-mobile: {{ shop.name.size | times: 0.65 }}em;
             --logo-height-mobile: {{ block_settings.pixel_height_mobile }}px;
@@ -59,17 +60,23 @@
   "
   {{ block.shopify_attributes }}
 >
-  {% if logo_image %}
-    <div class="logo-block__image-wrapper">
-      {{ logo_image }}
-    </div>
-  {% else %}
-    {% render 'jumbo-text', text: shop.name %}
-  {% endif %}
+  <span class="logo-block__intro-star" aria-hidden="true">
+    <img src="{{ 'icon-brand-flying-star.png' | asset_url }}" alt="" width="553" height="536" loading="eager">
+  </span>
+  <div class="logo-block__landing-wrapper">
+    {% if logo_image %}
+      <div class="logo-block__image-wrapper">
+        {{ logo_image }}
+      </div>
+    {% else %}
+      {% render 'jumbo-text', text: shop.name %}
+    {% endif %}
+  </div>
 </div>
 
 {% stylesheet %}
   .logo-block {
+    position: relative;
     width: calc(var(--logo-width) + var(--padding-inline-start) + var(--padding-inline-end));
     max-width: 100%;
     max-height: calc(var(--logo-height, 100%) + var(--padding-block-start) + var(--padding-block-end));
@@ -87,6 +94,14 @@
     }
   }
 
+  .logo-block__landing-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    animation: logo-block-landing 0.7s cubic-bezier(.22, .61, .36, 1) 0.65s both;
+  }
+
   .logo-block__image-wrapper {
     display: flex;
     width: 100%;
@@ -97,6 +112,76 @@
   .logo-block__image {
     object-fit: contain;
     width: 100%;
+  }
+
+  .logo-block__intro-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46%;
+    height: 46%;
+    pointer-events: none;
+    z-index: 2;
+    animation: logo-star-flyin 0.65s cubic-bezier(.3, .6, .25, 1) both;
+  }
+
+  .logo-block__intro-star img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  @keyframes logo-star-flyin {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) translate(-70vw, -45vh) scale(0.2) rotate(-35deg);
+    }
+    60% {
+      opacity: 1;
+      transform: translate(-50%, -50%) translate(0, 0) scale(1.25) rotate(12deg);
+    }
+    80% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    }
+  }
+
+  @keyframes logo-block-landing {
+    0% {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.94);
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(0) scale(1.03);
+    }
+    45% {
+      transform: translateY(-12px) scale(1);
+    }
+    65% {
+      transform: translateY(0) scale(1);
+    }
+    82% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-block__landing-wrapper {
+      animation: none;
+    }
+
+    .logo-block__intro-star {
+      display: none;
+    }
   }
 {% endstylesheet %}
 

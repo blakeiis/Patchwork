@@ -11,7 +11,13 @@
 ></div>
 <div
   class="section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="position: relative;"
 >
+  {% render 'decorative-star', color: 'pink', size: 30, top: '-4px', left: '3%', rotate: 12 %}
+  {% render 'decorative-star', color: 'white', size: 30, bottom: '4px', right: '4%', rotate: -10 %}
+  {% render 'decorative-star', color: 'pink', size: 16, bottom: '20%', left: '25%', rotate: -18 %}
+  {% render 'decorative-star', color: 'white', size: 18, top: '10%', right: '18%', rotate: 20 %}
+  {% render 'decorative-star', color: 'white', size: 20, bottom: '6%', left: '10%', rotate: 16 %}
   {% liquid
     assign total_blocks = section.blocks.size
 
@@ -41,6 +47,7 @@
       spacing-style
       {% if has_isolated_grid_item_desktop %}footer-content--isolated-grid-item-desktop{% endif %}
       {% if has_isolated_grid_item_tablet %}footer-content--isolated-grid-item-tablet{% endif %}
+      {% if section.settings.widen_first_column %}footer-content--first-wide{% endif %}
     "
     style="
       {%  render 'spacing-style', settings: section.settings %}
@@ -86,6 +93,10 @@
   @media screen and (min-width: 990px) {
     .footer-content {
       grid-template-columns: repeat(var(--grid-columns), 1fr);
+    }
+
+    .footer-content--first-wide[style*='--grid-columns: 3'] {
+      grid-template-columns: 2fr 1fr 1fr;
     }
 
     /* Single item centered */
@@ -151,6 +162,12 @@
     "groups": ["footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "widen_first_column",
+      "label": "Widen first column",
+      "default": false
+    },
     {
       "type": "select",
       "id": "section_width",

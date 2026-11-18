@@ -2211,19 +2211,21 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   }
 }
 
-/* Scroll-reveal: sections fade and ease in as they enter the viewport.
- * Gated behind .scroll-reveal-ready (set by scroll-reveal.js) so content
- * never hides if JS fails to load or the visitor prefers reduced motion.
+/* Scroll-reveal: headings, text, images and sections ease in one-by-one as
+ * they enter the viewport, staggered via --reveal-delay (set by
+ * scroll-reveal.js). Gated behind .scroll-reveal-ready so content never
+ * hides if JS fails to load or the visitor prefers reduced motion.
  */
-html.scroll-reveal-ready main#MainContent > .shopify-section {
+html.scroll-reveal-ready .reveal-item {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(24px);
   transition:
-    opacity 0.7s cubic-bezier(0.16, 0.84, 0.44, 1),
-    transform 0.7s cubic-bezier(0.16, 0.84, 0.44, 1);
+    opacity 1s cubic-bezier(0.16, 0.84, 0.44, 1),
+    transform 1s cubic-bezier(0.16, 0.84, 0.44, 1);
+  transition-delay: var(--reveal-delay, 0s);
 }
 
-html.scroll-reveal-ready main#MainContent > .shopify-section.is-visible {
+html.scroll-reveal-ready .reveal-item.is-visible {
   opacity: 1;
   transform: none;
 }

@@ -22,6 +22,7 @@
     size-style
     {{ block_settings.style_class }}
     {{ block_settings.style_class }}--{{ block.id }}
+    {%- if block_settings.arcade_style %} button--arcade{% endif %}
   "
   style="{% render 'size-style', settings: block_settings %}"
   {%- if block_settings.open_in_new_tab -%}
@@ -32,3 +33,48 @@
 >
   {{ block_settings.label }}
 </a>
+
+{% stylesheet %}
+  .button--arcade {
+    --button-border-width: 3px;
+    --button-border-color: #FFD24A;
+
+    position: relative;
+    font-family: var(--font-heading--family);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 0 0 var(--button-border-width) var(--button-border-color),
+      0 5px 0 0 #DD3373,
+      0 6px 14px rgba(0, 0, 0, 0.35);
+    filter:
+      drop-shadow(0 0 4px rgba(255, 210, 74, 0.6))
+      drop-shadow(0 0 10px rgba(255, 210, 74, 0.35));
+    transform: translateY(0);
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.08s ease,
+      color var(--animation-speed) var(--animation-easing),
+      background-color var(--animation-speed) var(--animation-easing);
+  }
+
+  .button--arcade:hover {
+    filter: brightness(1.08);
+  }
+
+  .button--arcade:active {
+    transform: translateY(5px);
+    box-shadow:
+      inset 0 0 0 var(--button-border-width) var(--button-border-color),
+      0 0 0 0 #DD3373,
+      0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button--arcade {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

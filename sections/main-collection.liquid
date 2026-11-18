@@ -44,6 +44,17 @@
   >
     {% render 'skip-to-content-link', href: '#ResultsList', text: 'accessibility.skip_to_results_list' %}
 
+    <div class="collection-margin-stars force-full-width" aria-hidden="true">
+      {% render 'decorative-star', color: 'pink', size: 20, top: '4%', left: '1.5%', rotate: 10 %}
+      {% render 'decorative-star', color: 'white', size: 16, top: '28%', left: '2.5%', rotate: -16 %}
+      {% render 'decorative-star', color: 'pink', size: 14, top: '55%', left: '1%', rotate: 20 %}
+      {% render 'decorative-star', color: 'white', size: 18, top: '78%', left: '2%', rotate: -8 %}
+      {% render 'decorative-star', color: 'white', size: 20, top: '10%', right: '1.5%', rotate: -12 %}
+      {% render 'decorative-star', color: 'pink', size: 16, top: '35%', right: '2.5%', rotate: 18 %}
+      {% render 'decorative-star', color: 'white', size: 14, top: '62%', right: '1%', rotate: -22 %}
+      {% render 'decorative-star', color: 'pink', size: 18, top: '85%', right: '2%', rotate: 9 %}
+    </div>
+
     <div
       class="collection-wrapper grid gap-style{% if section.settings.product_grid_width == 'full-width' %} collection-wrapper--grid-full-width{% endif %}"
     >
@@ -91,6 +102,16 @@
     </div>
   </results-list>
 </collection-component>
+
+{% stylesheet %}
+  .collection-margin-stars {
+    position: absolute;
+    inset: 0;
+    grid-row: 1 / -1;
+    pointer-events: none;
+    z-index: 1;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

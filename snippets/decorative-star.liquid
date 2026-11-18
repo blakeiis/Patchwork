@@ -1,0 +1,78 @@
+{% doc %}
+  Renders a small glowing decorative star, absolutely positioned within the
+  nearest `position: relative` ancestor.
+
+  @param {string} [color] - 'pink' or 'white'. Defaults to 'pink'.
+  @param {number} [size] - Star size in px. Defaults to 32.
+  @param {string} [top] - CSS top offset, e.g. '-12px' or '10%'.
+  @param {string} [right] - CSS right offset.
+  @param {string} [bottom] - CSS bottom offset.
+  @param {string} [left] - CSS left offset.
+  @param {number} [rotate] - Rotation in degrees. Defaults to 0.
+{% enddoc %}
+{% liquid
+  assign star_color = color | default: 'pink'
+  assign star_size = size | default: 32
+  assign star_rotate = rotate | default: 0
+%}
+<span
+  class="decorative-star decorative-star--{{ star_color }}"
+  aria-hidden="true"
+  style="
+    width: {{ star_size }}px;
+    height: {{ star_size }}px;
+    {% if top %}top: {{ top }};{% endif %}
+    {% if right %}right: {{ right }};{% endif %}
+    {% if bottom %}bottom: {{ bottom }};{% endif %}
+    {% if left %}left: {{ left }};{% endif %}
+    transform: rotate({{ star_rotate }}deg);
+  "
+>
+  {{- 'icon-decorative-star.svg' | inline_asset_content -}}
+</span>
+
+{% stylesheet %}
+  .decorative-star {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .decorative-star svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: decorative-star-spin 9s linear infinite;
+    transform-origin: 50% 50%;
+  }
+
+  @keyframes decorative-star-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .decorative-star svg {
+      animation: none;
+    }
+  }
+
+  .decorative-star--pink {
+    color: #F4287D;
+    filter:
+      drop-shadow(0 0 3px rgba(255, 210, 74, 0.55))
+      drop-shadow(0 0 8px rgba(255, 210, 74, 0.3));
+  }
+
+  .decorative-star--white {
+    color: #FFFFFF;
+    filter:
+      drop-shadow(0 0 3px rgba(255, 210, 74, 0.6))
+      drop-shadow(0 0 8px rgba(255, 210, 74, 0.35));
+  }
+{% endstylesheet %}

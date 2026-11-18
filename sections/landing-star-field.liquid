@@ -1,0 +1,42 @@
+<div class="landing-star-field" aria-hidden="true">
+  {% render 'decorative-star', color: 'pink', size: 18, top: '10%', left: '8%', rotate: 16 %}
+  {% render 'decorative-star', color: 'white', size: 16, top: '24%', left: '22%', rotate: -14 %}
+  {% render 'decorative-star', color: 'pink', size: 20, top: '14%', left: '38%', rotate: 20 %}
+  {% render 'decorative-star', color: 'white', size: 14, top: '30%', left: '52%', rotate: -18 %}
+  {% render 'decorative-star', color: 'pink', size: 18, top: '12%', left: '66%', rotate: 12 %}
+  {% render 'decorative-star', color: 'white', size: 20, top: '26%', left: '80%', rotate: -10 %}
+  {% render 'decorative-star', color: 'pink', size: 16, top: '15%', left: '92%', rotate: 18 %}
+  {% render 'decorative-star', color: 'white', size: 36, top: '55%', left: '14%', rotate: 20 %}
+  {% render 'decorative-star', color: 'pink', size: 14, top: '68%', left: '30%', rotate: -16 %}
+  {% render 'decorative-star', color: 'white', size: 18, top: '52%', left: '46%', rotate: 14 %}
+  {% render 'decorative-star', color: 'pink', size: 34, top: '66%', left: '60%', rotate: -20 %}
+  {% render 'decorative-star', color: 'white', size: 14, top: '54%', left: '74%', rotate: 16 %}
+  {% render 'decorative-star', color: 'pink', size: 18, top: '70%', left: '88%', rotate: -12 %}
+  {% render 'decorative-star', color: 'white', size: 16, top: '85%', left: '20%', rotate: -18 %}
+  {% render 'decorative-star', color: 'pink', size: 14, top: '88%', left: '42%', rotate: 20 %}
+  {% render 'decorative-star', color: 'white', size: 20, top: '82%', left: '58%', rotate: -14 %}
+  {% render 'decorative-star', color: 'pink', size: 16, top: '90%', left: '72%', rotate: 16 %}
+  {% render 'decorative-star', color: 'white', size: 14, top: '84%', left: '4%', rotate: 12 %}
+</div>
+
+{% stylesheet %}
+  .landing-star-field {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Landing star field",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Landing star field"
+    }
+  ]
+}
+{% endschema %}

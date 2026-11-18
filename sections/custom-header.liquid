@@ -1,0 +1,289 @@
+<header
+  class="simple-header"
+  style="
+    --simple-header-bg: {{ section.settings.background_color }};
+    --simple-header-text: {{ section.settings.text_color }};
+  "
+>
+  {% render 'decorative-star', color: 'pink', size: 18, top: '10px', right: '110px', rotate: 10 %}
+  {% render 'decorative-star', color: 'white', size: 14, top: '14px', left: '90px', rotate: -8 %}
+  {% render 'decorative-star', color: 'white', size: 12, top: '8px', left: '50%', rotate: 16 %}
+  {% render 'decorative-star', color: 'pink', size: 14, bottom: '8px', right: '35%', rotate: -14 %}
+  {% render 'decorative-star', color: 'pink', size: 10, bottom: '10px', left: '20%', rotate: 22 %}
+  {% render 'decorative-star', color: 'white', size: 16, top: '12px', right: '22%', rotate: -20 %}
+  {% render 'decorative-star', color: 'pink', size: 12, top: '6px', left: '4%', rotate: 8 %}
+
+  {% unless template.name == 'index' %}
+    <a
+      href="{{ routes.root_url }}"
+      class="simple-header__logo"
+      aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | default: shop.name }}"
+    >
+      {% render 'image',
+        image: settings.logo,
+        class: 'simple-header__logo-image',
+        height: 64,
+        alt_text_fallback: shop.name,
+        text_fallback: shop.name
+      %}
+    </a>
+  {% endunless %}
+
+  <div class="simple-header__inner page-width">
+    <div
+      class="simple-header__menu"
+      data-simple-header-menu
+    >
+      <button
+        type="button"
+        class="simple-header__menu-toggle"
+        aria-label="{{ 'accessibility.menu' | t }}"
+        aria-haspopup="true"
+        aria-expanded="false"
+        data-simple-header-menu-toggle
+      >
+        <span class="svg-wrapper simple-header__menu-icon" aria-hidden="true">
+          {{- 'icon-menu.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <ul class="simple-header__menu-list" role="list" aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+        {% for link in linklists[section.settings.menu].links %}
+          <li>
+            <a
+              href="{{ link.url }}"
+              class="simple-header__menu-link"
+              {% if link.active %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{ link.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="simple-header__actions">
+      {% render 'search', style: 'modal', display_style: 'icon' %}
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="simple-header__cart"
+        aria-label="{{ 'accessibility.cart' | t }}"
+        aria-describedby="cart-bubble-text"
+      >
+        <cart-icon class="simple-header__cart-icon{% unless cart == empty %} header-actions__cart-icon--has-cart{% endunless %}">
+          <span class="svg-wrapper" aria-hidden="true">
+            {{- 'icon-cart.svg' | inline_asset_content -}}
+          </span>
+          {% render 'cart-bubble', limit: 100 %}
+        </cart-icon>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script
+  type="module"
+  src="{{ 'cart-icon.js' | asset_url }}"
+  fetchpriority="low"
+></script>
+
+<script>
+  (function () {
+    if (window.__simpleHeaderMenuInit) return;
+    window.__simpleHeaderMenuInit = true;
+
+    function closeAllMenus() {
+      document.querySelectorAll('[data-simple-header-menu][data-open]').forEach(function (menuEl) {
+        menuEl.removeAttribute('data-open');
+        var toggle = menuEl.querySelector('[data-simple-header-menu-toggle]');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      var toggle = event.target.closest('[data-simple-header-menu-toggle]');
+
+      if (toggle) {
+        var menuEl = toggle.closest('[data-simple-header-menu]');
+        var isOpen = menuEl.hasAttribute('data-open');
+        closeAllMenus();
+        if (!isOpen) {
+          menuEl.setAttribute('data-open', '');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+
+      if (!event.target.closest('[data-simple-header-menu]')) closeAllMenus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeAllMenus();
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .simple-header {
+    background: var(--simple-header-bg);
+    color: var(--simple-header-text);
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-menu-drawer);
+  }
+
+  .simple-header__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    z-index: 1;
+  }
+
+  .simple-header__logo-image {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .simple-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-md);
+    padding-block: var(--padding-sm);
+  }
+
+  .simple-header__menu {
+    position: relative;
+    margin-inline-start: 28px;
+  }
+
+  .simple-header__menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs, 6px);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    font: inherit;
+    color: var(--simple-header-text);
+    padding: var(--padding-2xs) var(--padding-xs);
+    border-radius: var(--style-border-radius-buttons-primary);
+  }
+
+  .simple-header__menu-icon svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+  }
+
+  .simple-header__menu-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    margin: 0;
+    padding: calc(var(--padding-2xs) + 8px) 0 var(--padding-2xs);
+    list-style: none;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border-radius: var(--style-border-radius-popover);
+    box-shadow: var(--shadow-popover);
+    z-index: var(--layer-raised);
+  }
+
+  .simple-header__menu[data-open] .simple-header__menu-list,
+  .simple-header__menu:hover .simple-header__menu-list,
+  .simple-header__menu:focus-within .simple-header__menu-list {
+    display: block;
+  }
+
+  .simple-header__menu-link {
+    display: block;
+    padding: var(--padding-2xs) var(--padding-sm);
+    color: inherit;
+    text-decoration: none;
+    font-family: var(--font-body--family);
+  }
+
+  .simple-header__menu-link:hover {
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-8));
+  }
+
+  .simple-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    margin-inline-end: 28px;
+  }
+
+  .simple-header__actions .search-action .header-actions__action {
+    color: var(--simple-header-text);
+  }
+
+  .simple-header__actions .search-action .svg-wrapper svg {
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+  }
+
+  .simple-header__cart {
+    display: flex;
+    align-items: center;
+    color: var(--simple-header-text);
+    position: relative;
+  }
+
+  .simple-header__cart-icon {
+    --cart-bubble-size: 20px;
+    --cart-bubble-top: -6px;
+    --cart-bubble-right: -8px;
+    position: relative;
+    display: flex;
+  }
+
+  .simple-header__cart-icon svg {
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+  }
+
+  .simple-header__cart-icon .cart-bubble {
+    position: absolute;
+    width: var(--cart-bubble-size);
+    top: var(--cart-bubble-top);
+    right: var(--cart-bubble-right);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Dropdown header",
+  "tag": "header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F4DEE3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#3A0B1F"
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

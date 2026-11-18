@@ -42,6 +42,10 @@
      {% endif %}
   "
 >
+  {% if section.settings.show_decorative_stars %}
+    {% render 'decorative-star', color: 'pink', size: 24, top: '4%', right: '5%', rotate: 14 %}
+    {% render 'decorative-star', color: 'white', size: 20, top: '4%', left: '5%', rotate: -10 %}
+  {% endif %}
   <div class="custom-section-background">
     {% render 'background-media',
       background_media: section.settings.background_media,

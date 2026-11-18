@@ -1,0 +1,72 @@
+{% doc %}
+  Renders a fixed, bottom-right button that scrolls the page back to the top.
+  Only becomes visible once the page has been scrolled down a bit.
+{% enddoc %}
+
+<button
+  type="button"
+  id="back-to-top"
+  class="back-to-top"
+  aria-label="{{ 'accessibility.back_to_top' | t | default: 'Back to top' }}"
+  hidden
+>
+  <span class="svg-wrapper back-to-top__icon" aria-hidden="true">
+    {{- 'icon-caret.svg' | inline_asset_content -}}
+  </span>
+</button>
+
+<script
+  src="{{ 'back-to-top.js' | asset_url }}"
+  type="module"
+></script>
+
+{% stylesheet %}
+  .back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: var(--layer-raised, 400);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4287D;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-popover);
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  }
+
+  .back-to-top[hidden] {
+    display: none;
+  }
+
+  .back-to-top:hover {
+    background: #DD3373;
+    transform: translateY(-2px);
+  }
+
+  .back-to-top__icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    transform: rotate(180deg);
+  }
+
+  .back-to-top__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .back-to-top {
+      right: 14px;
+      bottom: 14px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+{% endstylesheet %}
