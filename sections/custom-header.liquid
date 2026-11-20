@@ -6,12 +6,9 @@
   "
 >
   {% render 'decorative-star', color: 'pink', size: 18, top: '10px', right: '110px', rotate: 10 %}
-  {% render 'decorative-star', color: 'white', size: 14, top: '14px', left: '90px', rotate: -8 %}
-  {% render 'decorative-star', color: 'white', size: 12, top: '8px', left: '50%', rotate: 16 %}
   {% render 'decorative-star', color: 'pink', size: 14, bottom: '8px', right: '35%', rotate: -14 %}
   {% render 'decorative-star', color: 'pink', size: 10, bottom: '10px', left: '20%', rotate: 22 %}
   {% render 'decorative-star', color: 'white', size: 16, top: '12px', right: '22%', rotate: -20 %}
-  {% render 'decorative-star', color: 'pink', size: 12, top: '6px', left: '4%', rotate: 8 %}
 
   {% unless template.name == 'index' %}
     <a
@@ -19,13 +16,14 @@
       class="simple-header__logo"
       aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | default: shop.name }}"
     >
-      {% render 'image',
-        image: settings.logo,
-        class: 'simple-header__logo-image',
-        height: 64,
-        alt_text_fallback: shop.name,
-        text_fallback: shop.name
-      %}
+      <img
+        src="{{ 'icon-brand-flying-star.png' | asset_url }}"
+        alt=""
+        class="simple-header__logo-star"
+        width="553"
+        height="536"
+        loading="eager"
+      >
     </a>
   {% endunless %}
 
@@ -42,6 +40,9 @@
         aria-expanded="false"
         data-simple-header-menu-toggle
       >
+        <span class="simple-header__icon-star" aria-hidden="true">
+          {{- 'icon-decorative-star.svg' | inline_asset_content -}}
+        </span>
         <span class="svg-wrapper simple-header__menu-icon" aria-hidden="true">
           {{- 'icon-menu.svg' | inline_asset_content -}}
         </span>
@@ -64,7 +65,12 @@
     </div>
 
     <div class="simple-header__actions">
-      {% render 'search', style: 'modal', display_style: 'icon' %}
+      <span class="simple-header__icon-wrap">
+        <span class="simple-header__icon-star" aria-hidden="true">
+          {{- 'icon-decorative-star.svg' | inline_asset_content -}}
+        </span>
+        {% render 'search', style: 'modal', display_style: 'icon' %}
+      </span>
 
       <a
         href="{{ routes.cart_url }}"
@@ -72,6 +78,9 @@
         aria-label="{{ 'accessibility.cart' | t }}"
         aria-describedby="cart-bubble-text"
       >
+        <span class="simple-header__icon-star" aria-hidden="true">
+          {{- 'icon-decorative-star.svg' | inline_asset_content -}}
+        </span>
         <cart-icon class="simple-header__cart-icon{% unless cart == empty %} header-actions__cart-icon--has-cart{% endunless %}">
           <span class="svg-wrapper" aria-hidden="true">
             {{- 'icon-cart.svg' | inline_asset_content -}}
@@ -134,6 +143,33 @@
     z-index: var(--layer-menu-drawer);
   }
 
+  /* On the landing page, the header's buttons (and the stars sitting behind them)
+     stay hidden and blast in at the same moments as every other star on screen,
+     right when the flying star slams the logo. Other pages are unaffected. */
+  body:has(.hero .logo-block__intro-star) .simple-header__menu-toggle,
+  body:has(.hero .logo-block__intro-star) .simple-header__icon-wrap,
+  body:has(.hero .logo-block__intro-star) .simple-header__cart {
+    opacity: 0;
+    animation: decorative-star-blast 0.5s cubic-bezier(.3, 1.4, .4, 1) 0.45s both;
+  }
+
+  body:has(.hero .logo-block__intro-star) .simple-header__icon-wrap {
+    animation-delay: 0.51s;
+  }
+
+  body:has(.hero .logo-block__intro-star) .simple-header__cart {
+    animation-delay: 0.57s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body:has(.hero .logo-block__intro-star) .simple-header__menu-toggle,
+    body:has(.hero .logo-block__intro-star) .simple-header__icon-wrap,
+    body:has(.hero .logo-block__intro-star) .simple-header__cart {
+      opacity: 1;
+      animation: none;
+    }
+  }
+
   .simple-header__logo {
     position: absolute;
     top: 50%;
@@ -144,7 +180,8 @@
     z-index: 1;
   }
 
-  .simple-header__logo-image {
+  .simple-header__logo-star {
+    display: block;
     height: 64px;
     width: auto;
     object-fit: contain;
@@ -164,6 +201,7 @@
   }
 
   .simple-header__menu-toggle {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--gap-2xs, 6px);
@@ -174,6 +212,38 @@
     color: var(--simple-header-text);
     padding: var(--padding-2xs) var(--padding-xs);
     border-radius: var(--style-border-radius-buttons-primary);
+  }
+
+  .simple-header__icon-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    color: #FFFFFF;
+    filter:
+      drop-shadow(0 0 3px rgba(255, 210, 74, 0.6))
+      drop-shadow(0 0 8px rgba(255, 210, 74, 0.35));
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .simple-header__icon-star svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .simple-header__menu-toggle:hover .simple-header__icon-star svg,
+  .simple-header__icon-wrap:hover .simple-header__icon-star svg,
+  .simple-header__cart:hover .simple-header__icon-star svg {
+    animation: decorative-star-spin 6s linear infinite;
+  }
+
+  .simple-header__menu-icon {
+    position: relative;
+    z-index: 1;
   }
 
   .simple-header__menu-icon svg {
@@ -220,6 +290,17 @@
     align-items: center;
     gap: var(--gap-sm);
     margin-inline-end: 28px;
+  }
+
+  .simple-header__icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .simple-header__icon-wrap .search-action {
+    position: relative;
+    z-index: 1;
   }
 
   .simple-header__actions .search-action .header-actions__action {

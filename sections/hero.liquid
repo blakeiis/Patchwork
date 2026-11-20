@@ -471,6 +471,9 @@
     {% else %}
       --hero-min-height: var(--section-height-{{ section.settings.section_height }});
     {% endif %}
+    {% if section.index == 1 %}
+      --hero-height-offset: var(--header-group-height, 0px);
+    {% endif %}
   "
   {% if request.visual_preview_mode %}
     data-shopify-visual-preview
@@ -583,6 +586,12 @@
 {% stylesheet %}
   .hero-wrapper {
     --hero-height-offset: 0px;
+  }
+
+  /* When the hero is the page's only section (the splash/landing layout), it always
+     fills exactly one screen below the header, so the page itself should never scroll. */
+  .page-wrapper:has(> main > .hero-wrapper:only-child) {
+    overflow: hidden;
   }
 
   /* Being extra specific in the selector for performance reasons */
