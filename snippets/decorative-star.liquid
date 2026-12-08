@@ -9,6 +9,12 @@
   @param {string} [bottom] - CSS bottom offset.
   @param {string} [left] - CSS left offset.
   @param {number} [rotate] - Rotation in degrees. Defaults to 0.
+  @param {string} [id] - Unique id; required to use any mobile_* param or hide_mobile.
+  @param {string} [mobile_top] - Overrides `top` below 750px.
+  @param {string} [mobile_right] - Overrides `right` below 750px.
+  @param {string} [mobile_bottom] - Overrides `bottom` below 750px.
+  @param {string} [mobile_left] - Overrides `left` below 750px.
+  @param {boolean} [hide_mobile] - Hides this star below 750px.
 {% enddoc %}
 {% liquid
   assign star_color = color | default: 'pink'
@@ -18,6 +24,7 @@
 <span
   class="decorative-star decorative-star--{{ star_color }}"
   aria-hidden="true"
+  {% if id %}id="{{ id }}"{% endif %}
   style="
     width: {{ star_size }}px;
     height: {{ star_size }}px;
@@ -30,6 +37,22 @@
 >
   {{- 'icon-decorative-star.svg' | inline_asset_content -}}
 </span>
+
+{% if id %}
+  {% style %}
+    @media screen and (max-width: 749px) {
+      #{{ id }} {
+        {% if hide_mobile %}
+          display: none !important;
+        {% endif %}
+        {% if mobile_top %}top: {{ mobile_top }} !important;{% endif %}
+        {% if mobile_right %}right: {{ mobile_right }} !important;{% endif %}
+        {% if mobile_bottom %}bottom: {{ mobile_bottom }} !important;{% endif %}
+        {% if mobile_left %}left: {{ mobile_left }} !important;{% endif %}
+      }
+    }
+  {% endstyle %}
+{% endif %}
 
 {% stylesheet %}
   .decorative-star {

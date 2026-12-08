@@ -15,9 +15,33 @@
 >
   {% render 'decorative-star', color: 'pink', size: 30, top: '-4px', left: '3%', rotate: 12 %}
   {% render 'decorative-star', color: 'white', size: 30, bottom: '4px', right: '4%', rotate: -10 %}
-  {% render 'decorative-star', color: 'pink', size: 16, bottom: '20%', left: '25%', rotate: -18 %}
-  {% render 'decorative-star', color: 'white', size: 18, top: '10%', right: '18%', rotate: 20 %}
-  {% render 'decorative-star', color: 'white', size: 20, bottom: '6%', left: '10%', rotate: 16 %}
+  {% render 'decorative-star',
+    color: 'pink',
+    size: 16,
+    bottom: '20%',
+    left: '25%',
+    rotate: -18,
+    id: 'footer-star-policies',
+    hide_mobile: true
+  %}
+  {% render 'decorative-star',
+    color: 'white',
+    size: 18,
+    top: '10%',
+    right: '18%',
+    rotate: 20,
+    id: 'footer-star-connect',
+    mobile_top: '-10px'
+  %}
+  {% render 'decorative-star',
+    color: 'white',
+    size: 20,
+    bottom: '6%',
+    left: '10%',
+    rotate: 16,
+    id: 'footer-star-social',
+    hide_mobile: true
+  %}
   {% liquid
     assign total_blocks = section.blocks.size
 
@@ -73,6 +97,18 @@
 
   .footer-content .menu__heading__default {
     font-weight: var(--font-heading--weight);
+  }
+
+  /* On mobile, keep the newsletter group full-width up top and put the
+     Policies and Social groups side by side underneath it. */
+  @media screen and (max-width: 749px) {
+    .footer-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content > :first-child {
+      grid-column: 1 / -1;
+    }
   }
 
   @media screen and (min-width: 750px) and (max-width: 989px) {
