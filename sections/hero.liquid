@@ -604,6 +604,13 @@
     min-height: calc(var(--hero-min-height) - var(--hero-height-offset));
   }
 
+  /* Hide the hero's decorative star field on mobile only; desktop is unaffected. */
+  @media screen and (max-width: 749px) {
+    .hero > .decorative-star {
+      display: none;
+    }
+  }
+
   .hero[data-shopify-visual-preview] {
     --hero-min-height: 600px;
 
