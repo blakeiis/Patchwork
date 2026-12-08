@@ -1,5 +1,5 @@
 <header
-  class="simple-header"
+  class="simple-header{% if template.name == 'collection' %} simple-header--no-stars-mobile{% endif %}"
   style="
     --simple-header-bg: {{ section.settings.background_color }};
     --simple-header-text: {{ section.settings.text_color }};
@@ -132,6 +132,14 @@
     position: sticky;
     top: 0;
     z-index: var(--layer-menu-drawer);
+  }
+
+  /* On the products (collection) page, the header's rotating stars crowd the
+     narrow mobile layout, so they're hidden below 750px on that page only. */
+  @media screen and (max-width: 749px) {
+    .simple-header--no-stars-mobile > .decorative-star {
+      display: none;
+    }
   }
 
   /* On the landing page, the header's buttons stay hidden and blast in at the
