@@ -5,10 +5,12 @@
     --simple-header-text: {{ section.settings.text_color }};
   "
 >
-  {% render 'decorative-star', color: 'pink', size: 18, top: '10px', right: '110px', rotate: 10 %}
-  {% render 'decorative-star', color: 'pink', size: 14, bottom: '8px', right: '35%', rotate: -14 %}
-  {% render 'decorative-star', color: 'pink', size: 10, bottom: '10px', left: '20%', rotate: 22 %}
-  {% render 'decorative-star', color: 'white', size: 16, top: '12px', right: '22%', rotate: -20 %}
+  {% unless template.name == 'index' %}
+    {% render 'decorative-star', color: 'pink', size: 18, top: '10px', right: '110px', rotate: 10 %}
+    {% render 'decorative-star', color: 'pink', size: 14, bottom: '8px', right: '35%', rotate: -14 %}
+    {% render 'decorative-star', color: 'pink', size: 10, bottom: '10px', left: '20%', rotate: 22 %}
+    {% render 'decorative-star', color: 'white', size: 16, top: '12px', right: '22%', rotate: -20 %}
+  {% endunless %}
 
   {% unless template.name == 'index' %}
     <a
