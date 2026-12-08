@@ -111,6 +111,14 @@
     pointer-events: none;
     z-index: 1;
   }
+
+  /* On mobile the margins are too narrow to hold these without landing on
+     top of the product cards, so they're hidden below the desktop breakpoint. */
+  @media screen and (max-width: 749px) {
+    .collection-margin-stars {
+      display: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

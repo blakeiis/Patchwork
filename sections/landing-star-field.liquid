@@ -26,6 +26,14 @@
     height: 100%;
     min-height: 120px;
   }
+
+  /* Thin the field out on mobile, where the same star count reads as clutter
+     on a narrower screen. Desktop keeps the full field. */
+  @media screen and (max-width: 749px) {
+    .landing-star-field .decorative-star:nth-of-type(even) {
+      display: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
