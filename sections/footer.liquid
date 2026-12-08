@@ -109,6 +109,18 @@
     .footer-content > :first-child {
       grid-column: 1 / -1;
     }
+
+    /* Center the Policies and Social columns' content to the page instead
+       of hugging the left edge of their half-width column. */
+    .footer-content > :nth-child(2) > .group-block-content,
+    .footer-content > :nth-child(3) > .group-block-content {
+      align-items: center;
+    }
+
+    .footer-content > :nth-child(2) .text-block > *,
+    .footer-content > :nth-child(3) .text-block > * {
+      text-align: center;
+    }
   }
 
   @media screen and (min-width: 750px) and (max-width: 989px) {
