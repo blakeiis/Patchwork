@@ -5,12 +5,21 @@
     --simple-header-text: {{ section.settings.text_color }};
   "
 >
-  {% unless template.name == 'index' %}
+  {% if template.name == 'index' %}
+    <div class="simple-header__index-stars" aria-hidden="true">
+      {% render 'decorative-star', color: 'pink', size: 14, left: '6%', top: '14px', rotate: 12, spin_duration: 5 %}
+      {% render 'decorative-star', color: 'white', size: 10, left: '22%', bottom: '10px', rotate: -18, spin_duration: 7 %}
+      {% render 'decorative-star', color: 'pink', size: 18, left: '40%', top: '10px', rotate: 20, spin_duration: 4.5 %}
+      {% render 'decorative-star', color: 'white', size: 12, left: '58%', bottom: '12px', rotate: -10, spin_duration: 8 %}
+      {% render 'decorative-star', color: 'pink', size: 16, left: '76%', top: '12px', rotate: 16, spin_duration: 6.5 %}
+      {% render 'decorative-star', color: 'white', size: 11, left: '92%', bottom: '8px', rotate: -22, spin_duration: 9 %}
+    </div>
+  {% else %}
     {% render 'decorative-star', color: 'pink', size: 18, top: '10px', right: '110px', rotate: 10 %}
     {% render 'decorative-star', color: 'pink', size: 14, bottom: '8px', right: '35%', rotate: -14 %}
     {% render 'decorative-star', color: 'pink', size: 10, bottom: '10px', left: '20%', rotate: 22 %}
     {% render 'decorative-star', color: 'white', size: 16, top: '12px', right: '22%', rotate: -20 %}
-  {% endunless %}
+  {% endif %}
 
   {% unless template.name == 'index' %}
     <a
@@ -140,6 +149,14 @@
      narrow mobile layout, so they're hidden below 750px on that page only. */
   @media screen and (max-width: 749px) {
     .simple-header--no-stars-mobile > .decorative-star {
+      display: none;
+    }
+  }
+
+  /* The landing page's header stars are a mobile-only flourish; desktop
+     stays star-free since the hero already carries its own field. */
+  @media screen and (min-width: 750px) {
+    .simple-header__index-stars {
       display: none;
     }
   }

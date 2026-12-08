@@ -15,6 +15,7 @@
   @param {string} [mobile_bottom] - Overrides `bottom` below 750px.
   @param {string} [mobile_left] - Overrides `left` below 750px.
   @param {boolean} [hide_mobile] - Hides this star below 750px.
+  @param {number} [spin_duration] - Seconds per full rotation. Defaults to 6.
 {% enddoc %}
 {% liquid
   assign star_color = color | default: 'pink'
@@ -33,6 +34,7 @@
     {% if bottom %}bottom: {{ bottom }};{% endif %}
     {% if left %}left: {{ left }};{% endif %}
     --star-rotate: {{ star_rotate }}deg;
+    {% if spin_duration %}--star-spin-duration: {{ spin_duration }}s;{% endif %}
   "
 >
   {{- 'icon-decorative-star.svg' | inline_asset_content -}}
@@ -67,7 +69,7 @@
     width: 100%;
     height: 100%;
     display: block;
-    animation: decorative-star-spin 6s linear infinite;
+    animation: decorative-star-spin var(--star-spin-duration, 6s) linear infinite;
     transform-origin: 50% 50%;
   }
 
