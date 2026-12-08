@@ -80,6 +80,14 @@
     }
   }
 
+  /* On mobile, remove every decorative star anywhere on the products
+     (collection) page — header, body, and footer alike. */
+  @media screen and (max-width: 749px) {
+    body:has(#MainContent[data-template^='collection']) .decorative-star {
+      display: none;
+    }
+  }
+
   /* When this star sits inside the hero's logo-slam intro, it bursts outward in
      place the moment the flying star impacts the logo, then settles back to its
      normal static rotation. Positions never change — only scale/opacity animate. */
