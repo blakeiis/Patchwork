@@ -1,0 +1,14 @@
+# Shopify CLI
+.shopify/
+*.shopify.env
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+node_modules/

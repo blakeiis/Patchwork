@@ -296,13 +296,53 @@
 
   results-list[initialized] {
     .product-grid__item {
-      transition: opacity var(--animation-speed) var(--animation-easing),
-        transform var(--animation-speed) var(--animation-easing);
+      transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 
       @starting-style {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(-24px);
       }
+    }
+
+    /* Stagger each product card's fall-into-place so the grid fills in
+       left to right, top to bottom, matching the DOM order of the items. */
+    @media (prefers-reduced-motion: no-preference) {
+      .product-grid__item--0 { transition-delay: 0ms; }
+      .product-grid__item--1 { transition-delay: 45ms; }
+      .product-grid__item--2 { transition-delay: 90ms; }
+      .product-grid__item--3 { transition-delay: 135ms; }
+      .product-grid__item--4 { transition-delay: 180ms; }
+      .product-grid__item--5 { transition-delay: 225ms; }
+      .product-grid__item--6 { transition-delay: 270ms; }
+      .product-grid__item--7 { transition-delay: 315ms; }
+      .product-grid__item--8 { transition-delay: 360ms; }
+      .product-grid__item--9 { transition-delay: 405ms; }
+      .product-grid__item--10 { transition-delay: 450ms; }
+      .product-grid__item--11 { transition-delay: 495ms; }
+      .product-grid__item--12 { transition-delay: 540ms; }
+      .product-grid__item--13 { transition-delay: 585ms; }
+      .product-grid__item--14 { transition-delay: 630ms; }
+      .product-grid__item--15 { transition-delay: 675ms; }
+      .product-grid__item--16 { transition-delay: 720ms; }
+      .product-grid__item--17 { transition-delay: 765ms; }
+      .product-grid__item--18 { transition-delay: 810ms; }
+      .product-grid__item--19 { transition-delay: 855ms; }
+      .product-grid__item--20 { transition-delay: 900ms; }
+      .product-grid__item--21 { transition-delay: 945ms; }
+      .product-grid__item--22 { transition-delay: 990ms; }
+      .product-grid__item--23 { transition-delay: 1035ms; }
+      .product-grid__item--24 { transition-delay: 1080ms; }
+      .product-grid__item--25 { transition-delay: 1125ms; }
+      .product-grid__item--26 { transition-delay: 1170ms; }
+      .product-grid__item--27 { transition-delay: 1215ms; }
+      .product-grid__item--28 { transition-delay: 1260ms; }
+      .product-grid__item--29 { transition-delay: 1305ms; }
+      .product-grid__item--30 { transition-delay: 1350ms; }
+      .product-grid__item--31 { transition-delay: 1395ms; }
+      .product-grid__item--32 { transition-delay: 1440ms; }
+      .product-grid__item--33 { transition-delay: 1485ms; }
+      .product-grid__item--34 { transition-delay: 1530ms; }
+      .product-grid__item--35 { transition-delay: 1575ms; }
     }
   }
 
