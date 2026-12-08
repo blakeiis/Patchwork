@@ -15,6 +15,8 @@
   @param {string} [mobile_bottom] - Overrides `bottom` below 750px.
   @param {string} [mobile_left] - Overrides `left` below 750px.
   @param {boolean} [hide_mobile] - Hides this star below 750px.
+  @param {boolean} [show_mobile] - Forces this star visible below 750px, overriding
+    a broader `display: none` rule on an ancestor (e.g. hiding a whole star field).
   @param {number} [spin_duration] - Seconds per full rotation. Defaults to 6.
 {% enddoc %}
 {% liquid
@@ -46,6 +48,9 @@
       #{{ id }} {
         {% if hide_mobile %}
           display: none !important;
+        {% endif %}
+        {% if show_mobile %}
+          display: block !important;
         {% endif %}
         {% if mobile_top %}top: {{ mobile_top }} !important;{% endif %}
         {% if mobile_right %}right: {{ mobile_right }} !important;{% endif %}
